@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { apiFetch } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import toast from "react-hot-toast";
@@ -121,9 +122,14 @@ export default function ListingDetailsPage() {
         {/* Left: Image Gallery */}
         <div className="space-y-3">
           <div className="overflow-hidden rounded-box border border-base-300 bg-base-200">
-            <img
+            <Image
               src={images[activeImage]}
               alt={listing.title}
+              width={800}
+              height={384}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              priority
+              unoptimized
               className="h-96 w-full object-cover"
             />
           </div>
@@ -139,9 +145,12 @@ export default function ListingDetailsPage() {
                     activeImage === idx ? "border-primary" : "border-base-300"
                   }`}
                 >
-                  <img
+                  <Image
                     src={img}
                     alt={`${listing.title} ${idx + 1}`}
+                    width={80}
+                    height={64}
+                    unoptimized
                     className="h-full w-full object-cover"
                   />
                 </button>
