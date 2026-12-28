@@ -29,7 +29,7 @@ export default function BrowseListingsPage() {
       }
     };
     fetchCategories();
-  }, []);
+  }, []);  // empty dependency array means this runs only once when the component mounts
 
   // Load listings whenever search, category, sort, or page changes
   useEffect(() => {
