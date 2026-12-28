@@ -3,6 +3,8 @@ import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import Navbar from "@/components/Navbar";
 import AiAssistantWidget from "@/components/AiAssistantWidget";
+import Footer from "@/components/Footer";
+
 
 
 
@@ -31,8 +33,10 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
       <Navbar />
         <main>{children}</main>
+         <Footer/> 
         <Toaster position="top-right" />
-        <AiAssistantWidget />          
+        <AiAssistantWidget />  
+              
       </body>
     </html>
   );
