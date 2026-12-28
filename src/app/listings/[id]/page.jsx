@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,7 +8,7 @@ import { apiFetch } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import toast from "react-hot-toast";
 
-export default function ListingDetailsPage() {
+function ListingDetailsContent() {
   const { id } = useParams();
   const router = useRouter();
   const { data: session } = useSession();
@@ -257,5 +257,19 @@ export default function ListingDetailsPage() {
         )}
       </section>
     </div>
+  );
+}
+
+export default function ListingDetailsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-6xl px-4 py-10">
+          <div className="skeleton h-96 w-full rounded-box" />
+        </div>
+      }
+    >
+      <ListingDetailsContent />
+    </Suspense>
   );
 }
