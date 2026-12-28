@@ -37,24 +37,32 @@ export default function SellerDashboardPage() {
     }
   };
 
-  // Load seller's listings and categories once on page mount
+   // Load categories and seller's listings independently on page mount
   useEffect(() => {
     let ignore = false;
 
-    const loadDashboardData = async () => {
+    const loadCategories = async () => {
       try {
-        const [listingsRes, categoriesRes] = await Promise.all([
-          apiFetch("/listings/my-listings"),
-          apiFetch("/categories"),
-        ]);
-
+        const categoriesRes = await apiFetch("/categories");
         if (!ignore) {
-          setListings(listingsRes?.data || []);
           setCategories(categoriesRes?.data || []);
         }
       } catch (err) {
         if (!ignore) {
-          setError(err.message || "Could not load seller dashboard.");
+          toast.error(err.message || "Could not load categories.");
+        }
+      }
+    };
+
+    const loadMyListings = async () => {
+      try {
+        const listingsRes = await apiFetch("/listings/my-listings");
+        if (!ignore) {
+          setListings(listingsRes?.data || []);
+        }
+      } catch (err) {
+        if (!ignore) {
+          setError(err.message || "Could not load your listings.");
         }
       } finally {
         if (!ignore) {
@@ -63,12 +71,14 @@ export default function SellerDashboardPage() {
       }
     };
 
-    loadDashboardData();
+    loadCategories();
+    loadMyListings();
 
     return () => {
       ignore = true;
     };
   }, []);
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -93,7 +103,7 @@ export default function SellerDashboardPage() {
       const payload = {
         title: formData.title.trim(),
         price: Number(formData.price),
-        category: formData.category,
+       categoryId: formData.category,
         condition: formData.condition,
         location: formData.location.trim() || "Bangladesh",
         description: formData.description.trim(),
